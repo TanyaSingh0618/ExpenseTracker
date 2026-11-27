@@ -1,0 +1,42 @@
+.auth {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(420px, 92vw);
+  padding: 24px;
+  border-radius: 12px;
+  background: #1f2430;
+  text-align: left;
+}
+
+.auth h1 {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+}
+
+.auth label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+.auth input,
+.auth select,
+.auth button {
+  font: inherit;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 0;
+}
+
+.auth button {
+  cursor: pointer;
+  background: #61dafb;
+  color: #1b1b1b;
+}
+
+.auth__error {
+  margin: 0;
+  color: #ffb4b4;
+}

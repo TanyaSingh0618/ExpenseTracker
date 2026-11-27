@@ -12,6 +12,9 @@ function Expenseitems(expData) {
                 <div className='expense_item__description'>
                     <h2 className='expense_title'>{expData.title}</h2>
                     <div className='expense_item__price'>${expData.amount}</div>
+                    {expData.onDelete && (
+                        <button type="button" onClick={() => expData.onDelete(expData.id)}>Delete</button>
+                    )}
                 </div>
             </Card>
         </li>

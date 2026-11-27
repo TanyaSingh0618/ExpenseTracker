@@ -1,0 +1,41 @@
+Auth comparison for the expense tracker
+Constraints: immediate revocation on logout, p95 auth/fetch <= 30 ms, Redis maxmemory 32 MB
+Samples per mode: 40 authenticated GET /api/expenses calls
+
+jwt
+  p95 auth/fetch ms: 4.39 (status 200)
+  logout response: 200 {"revoked":false,"mode":"jwt"}
+  fetch after logout: 200
+  immediate revocation: fail
+  latency limit: pass
+
+session
+  p95 auth/fetch ms: 4.48 (status 200)
+  logout response: 200 {"revoked":true,"mode":"session"}
+  fetch after logout: 401
+  immediate revocation: pass
+  latency limit: pass
+
+denylist
+  p95 auth/fetch ms: 4.22 (status 200)
+  logout response: 200 {"revoked":true,"mode":"denylist"}
+  fetch after logout: 401
+  immediate revocation: pass
+  latency limit: pass
+
+isolation
+  byron list contains ada expense: no
+  byron delete ada expense: 404 (expect 404)
+
+redis
+  maxmemory bytes: 33554432
+  used_memory bytes before pressure: 1217024
+  evicted_keys before pressure: 243
+  used_memory bytes after 400 x 100KB session writes: 33545248
+  evicted_keys after pressure: 363
+  active session key survived pressure: no (evicted under 32MB allkeys-lru)
+
+decision: ship denylist
+stateless JWT fails immediate revocation.
+Redis-backed sessions revoke immediately but a 32MB allkeys-lru cap can evict live session keys.
+Short-lived JWT plus a Redis denylist revokes on logout and stores only revoked ids until the token expires.

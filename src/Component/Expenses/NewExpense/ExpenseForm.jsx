@@ -53,7 +53,7 @@ function ExpenseForm(props) {
                 </div>
                 <div className='new_expense__control'>
                     <label>Date</label>
-                    <input type='date' value={Information.enterdate} min='2019-01-01' max='2025-12-31' onChange={DateChangeHandler} />
+                    <input type='date' value={Information.enterdate} min='2019-01-01' max='2026-12-31' onChange={DateChangeHandler} />
                 </div>
 
             </div>

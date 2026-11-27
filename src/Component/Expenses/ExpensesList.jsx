@@ -12,9 +12,11 @@ function ExpensesList(props) {
             <ul className='expenses-list '>
                 {props.data.map((expense) => {
                     return <Expenseitems key={expense.id}
+                        id={expense.id}
                         title={expense.title}
                         amount={expense.amount}
-                        date={expense.date} />
+                        date={expense.date}
+                        onDelete={props.onDelete} />
                 })
                 }
             </ul>

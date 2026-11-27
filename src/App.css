@@ -28,6 +28,23 @@
   color: #61dafb;
 }
 
+.topbar {
+  width: min(760px, 94vw);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.topbar button,
+.expense_item button {
+  font: inherit;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
 @keyframes App-logo-spin {
   from {
     transform: rotate(0deg);

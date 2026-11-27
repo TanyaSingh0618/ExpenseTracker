@@ -11,6 +11,9 @@ function ExpenseFilter(props) {
             <div className='expenses-filter__control'>
                 <h4>Filter by year</h4>
                 <select value={props.yearselected} onChange={filterChangeHandler} style={{ color: 'black' }}>
+                    <option value='2026'>2026</option>
+                    <option value='2025'>2025</option>
+                    <option value='2024'>2024</option>
                     <option value='2023'>2023</option>
                     <option value='2022'>2022</option>
                     <option value='2021'>2021</option>
