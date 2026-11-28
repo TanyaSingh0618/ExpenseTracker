@@ -7,7 +7,7 @@ const authRoutes = require('./routes/auth');
 const expenseRoutes = require('./routes/expenses');
 
 const app = express();
-const port = Number(process.env.PORT || 4000);
+const port = Number(process.env.API_PORT || 4000);
 
 app.use(cors({ origin: 'http://localhost:3000', credentials: true }));
 app.use(express.json());
