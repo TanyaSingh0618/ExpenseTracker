@@ -43,6 +43,14 @@
   border-radius: 8px;
   padding: 6px 10px;
   cursor: pointer;
+  color: #111827;
+  background-color: #ffffff;
+}
+
+.App-header input,
+.App-header select {
+  color: #111827;
+  background-color: #ffffff;
 }
 
 @keyframes App-logo-spin {

@@ -30,6 +30,12 @@
   border: 0;
 }
 
+.auth input,
+.auth select {
+  color: #111827;
+  background-color: #ffffff;
+}
+
 .auth button {
   cursor: pointer;
   background: #61dafb;

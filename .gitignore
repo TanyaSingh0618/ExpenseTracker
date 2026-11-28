@@ -25,4 +25,6 @@ yarn-error.log*
 
 # deliverables and archives
 /Deliverables
+/Deliverables_Minimal
+/ExpenseTracker-Start
 *.zip
